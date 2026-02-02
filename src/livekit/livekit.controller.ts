@@ -1,16 +1,7 @@
-import {
-  Controller,
-  Get,
-  Post,
-  Body,
-  Patch,
-  Param,
-  Delete,
-  Query,
-} from '@nestjs/common';
+import { Controller, Get, Query } from '@nestjs/common';
 import { LivekitService } from './livekit.service';
-import { CreateLivekitDto } from './dto/create-livekit.dto';
-import { UpdateLivekitDto } from './dto/update-livekit.dto';
+// import { CreateLivekitDto } from './dto/create-livekit.dto';
+// import { UpdateLivekitDto } from './dto/update-livekit.dto';
 
 @Controller('livekit')
 export class LivekitController {

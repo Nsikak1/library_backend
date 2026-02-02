@@ -53,11 +53,11 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
   }
 
   @SubscribeMessage('join_room')
-  handleJoinRoom(
+  async handleJoinRoom(
     @MessageBody('room') room: string,
     @ConnectedSocket() client: Socket,
   ) {
-    client.join(room);
+    await client.join(room);
     this.logger.log(`User ${client.id} joined room ${room}`);
   }
 }

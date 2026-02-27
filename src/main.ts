@@ -1,15 +1,15 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
-import fs from 'fs';
+// import fs from 'fs';
 
 async function init() {
-  const httpsOptions = process.env.DEV
-    ? {
-        key: fs.readFileSync('./localhost+1-key.pem'),
-        cert: fs.readFileSync('./localhost+1.pem'),
-      }
-    : undefined;
-  const app = await NestFactory.create(AppModule, { httpsOptions });
+  // const httpsOptions = process.env.DEV
+  //   ? {
+  //       key: fs.readFileSync('./localhost+1-key.pem'),
+  //       cert: fs.readFileSync('./localhost+1.pem'),
+  //     }
+  //   : undefined;
+  const app = await NestFactory.create(AppModule /* { httpsOptions }*/);
   const corsOrigin = process.env.DEV ? '*' : 'https://nsikak1.github.io';
   app.enableCors({
     origin: corsOrigin,
@@ -21,4 +21,5 @@ async function init() {
 
   console.log(`Running on the server on ${await app.getUrl()}`);
 }
+
 init();

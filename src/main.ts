@@ -22,4 +22,4 @@ async function init() {
   console.log(`Running on the server on ${await app.getUrl()}`);
 }
 
-init();
+void init();

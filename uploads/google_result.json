@@ -1,0 +1,95 @@
+{
+  "kind": "books#volumes",
+  "totalItems": 1,
+  "items": [
+    {
+      "kind": "books#volume",
+      "id": "zfBkPgAACAAJ",
+      "etag": "eqC4SCHAZjE",
+      "selfLink": "https://www.googleapis.com/books/v1/volumes/zfBkPgAACAAJ",
+      "volumeInfo": {
+        "title": "50 Horror Stories",
+        "authors": [
+          "Ai Sarrantonio & Martin H.Greenberg"
+        ],
+        "publishedDate": "200?",
+        "industryIdentifiers": [
+          {
+            "type": "ISBN_10",
+            "identifier": "8172454066"
+          },
+          {
+            "type": "ISBN_13",
+            "identifier": "9788172454067"
+          }
+        ],
+        "readingModes": {
+          "text": false,
+          "image": false
+        },
+        "pageCount": 0,
+        "printType": "BOOK",
+        "categories": [
+          "Horror tales"
+        ],
+        "maturityRating": "NOT_MATURE",
+        "allowAnonLogging": false,
+        "contentVersion": "preview-1.0.0",
+        "panelizationSummary": {
+          "containsEpubBubbles": false,
+          "containsImageBubbles": false
+        },
+        "imageLinks": {
+          "smallThumbnail": "http://books.google.com/books/content?id=zfBkPgAACAAJ&printsec=frontcover&img=1&zoom=5&source=gbs_api",
+          "thumbnail": "http://books.google.com/books/content?id=zfBkPgAACAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api"
+        },
+        "language": "en",
+        "previewLink": "http://books.google.com/books?id=zfBkPgAACAAJ&dq=isbn:9788172454067&hl=&cd=1&source=gbs_api",
+        "infoLink": "http://books.google.com/books?id=zfBkPgAACAAJ&dq=isbn:9788172454067&hl=&source=gbs_api",
+        "canonicalVolumeLink": "https://books.google.com/books/about/50_Horror_Stories.html?hl=&id=zfBkPgAACAAJ"
+      },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+       
+      "saleInfo": {
+        "country": "NG",
+        "saleability": "NOT_FOR_SALE",
+        "isEbook": false
+      },
+      "accessInfo": {
+        "country": "NG",
+        "viewability": "NO_PAGES",
+        "embeddable": false,
+        "publicDomain": false,
+        "textToSpeechPermission": "ALLOWED",
+        "epub": {
+          "isAvailable": false
+        },
+        "pdf": {
+          "isAvailable": false
+        },
+        "webReaderLink": "http://play.google.com/books/reader?id=zfBkPgAACAAJ&hl=&source=gbs_api",
+        "accessViewStatus": "NONE",
+        "quoteSharingAllowed": false
+      }
+    }
+  ]
+}

@@ -9,14 +9,14 @@ import {
 } from '@nestjs/common';
 import { DatabaseService } from './database.service';
 import { CreateDatabaseDto } from './dto/create-database.dto';
-import { UpdateDatabaseDto } from './dto/update-database.dto';
+import { Book } from './entities/database.entity';
 
-@Controller('database')
+@Controller()
 export class DatabaseController {
   constructor(private readonly databaseService: DatabaseService) {}
 
   @Post()
-  async create(@Body() createDatabaseDto: CreateDatabaseDto) {
+  async create(@Body() createDatabaseDto: Partial<Book>) {
     return await this.databaseService.create(createDatabaseDto);
   }
 
@@ -27,21 +27,21 @@ export class DatabaseController {
   }
   // http://localhost:3000/database/
 
-  @Get(':id')
-  async findOne(@Param('id') id: string) {
-    return await this.databaseService.findOne(+id);
+  @Get(':isbn')
+  async findOne(@Param('isbn') isbn: string) {
+    return await this.databaseService.findOne(isbn);
   }
 
-  @Patch(':id')
+  @Patch(':isbn')
   update(
-    @Param('id') id: string,
-    @Body() updateDatabaseDto: UpdateDatabaseDto,
+    @Param('isbn') isbn: string,
+    @Body() updateDatabaseDto: CreateDatabaseDto,
   ) {
-    return this.databaseService.update(+id, updateDatabaseDto);
+    return this.databaseService.update(isbn, updateDatabaseDto);
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.databaseService.remove(+id);
+  remove(@Param('isbn') isbn: string) {
+    return this.databaseService.removeIsbn(isbn);
   }
 }

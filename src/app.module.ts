@@ -6,11 +6,8 @@ import { ServeStaticModule } from '@nestjs/serve-static';
 import { join } from 'path';
 import { DatabaseModule } from './database/database.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { Book } from './database/entities/database.entity';
 import { OcrModule } from './ocr/ocr.module';
 import { IsbnModule } from './isbn/isbn.module';
-import { AccessionNumber } from './database/entities/accession.entity';
-import { ScannedPage } from './database/entities/scannedPage.entity';
 import { RouterModule } from '@nestjs/core';
 import { ImageAnalysisModule } from './image-analysis/image-analysis.module';
 
@@ -36,17 +33,17 @@ import { ImageAnalysisModule } from './image-analysis/image-analysis.module';
 
       inject: [ConfigService],
     }),
-    TypeOrmModule.forRoot({
-      type: 'postgres',
-      host: process.env.DB_HOST,
-      port: parseInt(process.env.DB_PORT!),
-      username: process.env.DB_USERNAME,
-      password: process.env.DB_PASSWORD,
-      database: process.env.DB_DATABASE,
-      autoLoadEntities: true,
-      entities: [Book, AccessionNumber, ScannedPage],
-      synchronize: true,
-      logging: true,
+    TypeOrmModule.forRootAsync({
+      imports: [ConfigModule],
+      inject: [ConfigService],
+      useFactory: (configService: ConfigService) => ({
+        type: 'postgres',
+        url: configService.get<string>('DATABASE_URL'),
+        ssl: { rejectUnauthorized: false },
+        autoLoadEntities: true,
+        synchronize: true,
+        logging: configService.get<string>('dev') ? true : false,
+      }),
     }),
     DatabaseModule,
     OcrModule,

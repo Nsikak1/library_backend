@@ -10,9 +10,9 @@ async function init() {
   //     }
   //   : undefined;
   const app = await NestFactory.create(AppModule /* { httpsOptions }*/);
-  const corsOrigin = process.env.DEV ? '*' : 'https://nsikak1.github.io';
+  // const corsOrigin = process.env.DEV ? '*' : 'https://nsikak1.github.io';
   app.enableCors({
-    origin: corsOrigin,
+    origin: '*', // corsOrigin,
     credentials: true,
   });
 
